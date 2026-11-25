@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const HOST = '127.0.0.1'
 const PORT = 8080
+const BASE_URL = `http://${HOST}:${PORT}`
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -21,12 +23,12 @@ export default defineConfig({
   reporter: 'html',
   use: {
     trace: 'on-first-retry',
-    baseUrl: `http://localhost:${PORT}`
+    baseURL: BASE_URL
   },
 
   webServer: {
-    command: `npx http-server test/fixtures -p ${PORT}`,
-    port: PORT,
+    command: `npx http-server test/fixtures -a ${HOST} -p ${PORT}`,
+    url: BASE_URL,
     reuseExistingServer: !process.env.CI
   },
 
