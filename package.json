@@ -2,14 +2,14 @@
   "name": "light-cmd-palette",
   "version": "0.1.2",
   "description": "A lightweight and customizable command palette using only vanilla JS and CSS.",
-  "main": "commandPalette.js",
+  "main": "src/commandPalette.js",
   "type": "module",
   "scripts": {
     "lint:fix": "eslint --fix .",
     "lint": "eslint .",
     "test": "playwright test"
   },
-  "author": "Julian Mateu <julianmateu@gmail.com>",
+  "author": "Julian Mateu (https://github.com/julianmateu)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/julianmateu/light-cmd-palette.git"
