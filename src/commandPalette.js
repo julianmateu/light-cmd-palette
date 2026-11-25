@@ -60,7 +60,10 @@ export function initializeCommandPalette (commands, options = {}) {
 
     commandInput.addEventListener('input', (e) => updateCommandList(e.target.value))
 
-    document.addEventListener('keydown', (event) => {
+    // Listen on window in the capture phase, ahead of the page's own handlers,
+    // so a page that stops Escape or the arrow keys cannot break the palette.
+    window.addEventListener('keydown', (event) => {
+      if (!dialog.open) return
       const items = commandList.getElementsByTagName('li')
       if (event.key === 'ArrowDown') {
         currentIndex = (currentIndex + 1) % items.length
@@ -73,8 +76,12 @@ export function initializeCommandPalette (commands, options = {}) {
         items[currentIndex].click()
       } else if (event.key === 'Escape') {
         closeCommandPalette()
+      } else {
+        return
       }
-    })
+      // The palette handled this key: keep it from the page's handlers.
+      event.stopPropagation()
+    }, { capture: true })
 
     // Open command palette with Ctrl+Shift+H
     document.addEventListener('keydown', (event) => {
@@ -84,6 +91,7 @@ export function initializeCommandPalette (commands, options = {}) {
         (config.altKey === event.altKey) &&
         (event.key.toUpperCase() === config.shortcutKey.toUpperCase())
       ) {
+        event.preventDefault()
         openCommandPalette()
       }
     })
