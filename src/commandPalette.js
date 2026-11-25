@@ -9,7 +9,7 @@ export function initializeCommandPalette (commands, options = {}) {
   // Merge default options with user-provided options
   const config = { ...defaultOptions, ...options }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function setUpCommandPalette () {
     const dialog = document.createElement('dialog')
     dialog.id = 'command-palette'
     dialog.className = 'command-palette'
@@ -95,5 +95,13 @@ export function initializeCommandPalette (commands, options = {}) {
         openCommandPalette()
       }
     })
-  })
+  }
+
+  // DOMContentLoaded fires only once. If the page has already been parsed (for
+  // example when called from a userscript or after load), set up right away.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setUpCommandPalette)
+  } else {
+    setUpCommandPalette()
+  }
 }

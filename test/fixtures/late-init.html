@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Command Palette initialised after page load</title>
+    <link rel="stylesheet" href="./commandPalette.css">
+</head>
+<body>
+
+    <h1>Command Palette initialised after page load</h1>
+
+    <p>Like a userscript that runs once the page has loaded.</p>
+
+    <script type="module">
+        import { initializeCommandPalette } from './commandPalette.js';
+        const commands = [
+            { name: "Print", action: () => window.print() },
+            { name: "Alert", action: () => alert("Executed Command 2") },
+        ];
+        window.addEventListener('load', () => {
+            initializeCommandPalette(commands);
+            window.paletteInitialised = true;
+        });
+    </script>
+</body>
+</html>
