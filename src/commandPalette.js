@@ -17,12 +17,14 @@ export function initializeCommandPalette (commands, options = {}) {
             <input type="text" id="command-input" class="command-input" placeholder="Type a command...">
             <ul id="command-list" class="command-list"></ul>
             <footer>
-                <p>Press <kbd>↵</kbd> to select, <kbd>↑</kbd> <kbd>↓</kbd> to navigate, <kbd>Esc</kbd> to exit</p>
+                <button type="button">Press <kbd>↵</kbd> to select, <kbd>↑</kbd> <kbd>↓</kbd> to navigate, <kbd>Esc</kbd> to exit</button>
             </footer>
         `
     document.body.appendChild(dialog)
     const commandInput = document.getElementById('command-input')
     const commandList = document.getElementById('command-list')
+
+    dialog.querySelector('footer button').addEventListener('click', closeCommandPalette)
 
     let currentIndex = -1
 
@@ -61,6 +63,7 @@ export function initializeCommandPalette (commands, options = {}) {
     commandInput.addEventListener('input', (e) => updateCommandList(e.target.value))
 
     document.addEventListener('keydown', (event) => {
+      if (!dialog.open) return
       const items = commandList.getElementsByTagName('li')
       if (event.key === 'ArrowDown') {
         currentIndex = (currentIndex + 1) % items.length
@@ -69,14 +72,15 @@ export function initializeCommandPalette (commands, options = {}) {
         if (currentIndex <= 0) currentIndex = items.length
         currentIndex = (currentIndex - 1) % items.length
         updateCommandList(commandInput.value)
-      } else if (event.key === 'Enter' && currentIndex >= 0) {
+      } else if (event.key === 'Enter' && event.target === commandInput && currentIndex >= 0) {
         items[currentIndex].click()
       } else if (event.key === 'Escape') {
+        event.preventDefault()
         closeCommandPalette()
       }
     })
 
-    // Open command palette with Ctrl+Shift+H
+    // Toggle the palette with the configured shortcut
     document.addEventListener('keydown', (event) => {
       if (
         (config.ctrlKey === event.ctrlKey) &&
@@ -84,7 +88,13 @@ export function initializeCommandPalette (commands, options = {}) {
         (config.altKey === event.altKey) &&
         (event.key.toUpperCase() === config.shortcutKey.toUpperCase())
       ) {
-        openCommandPalette()
+        event.preventDefault()
+        if (event.repeat) return
+        if (dialog.open) {
+          closeCommandPalette()
+        } else {
+          openCommandPalette()
+        }
       }
     })
   })

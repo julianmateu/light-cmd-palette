@@ -20,6 +20,24 @@ for (const [url, shortcut] of Object.entries(UrlToKeyboardShortcuts)) {
       await openCommandPalette(page)
     })
 
+    test('close on the first Escape', async ({ page }) => {
+      await page.keyboard.press('Escape')
+      await expect(page.locator('#command-palette')).toBeHidden()
+    })
+
+    test('toggle with the shortcut and reset the input', async ({ page }) => {
+      await page.keyboard.type('Alert')
+      await openCommandPalette(page)
+      await expect(page.locator('#command-palette')).toBeHidden()
+      await openCommandPalette(page)
+      await expect(page.locator('#command-input')).toHaveValue('')
+    })
+
+    test('close when clicking the shortcut hint', async ({ page }) => {
+      await page.locator('#command-palette footer button').click()
+      await expect(page.locator('#command-palette')).toBeHidden()
+    })
+
     test('be visible', async ({ page }) => {
       const commandPalette = await page.$('#command-palette')
       expect(commandPalette).toBeTruthy()

@@ -50,6 +50,15 @@
     border-top: 1px solid #ddd;
 }
 
+.command-palette footer button {
+    background: none;
+    border: none;
+    padding: 1em 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
 .command-palette kbd {
     background-color: #f7f7f7;
     border: 1px solid #ccc;
